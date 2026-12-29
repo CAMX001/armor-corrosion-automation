@@ -27,6 +27,10 @@ After the GM applies positive damage from a tagged item, a confirmation dialog o
 
 ## Important limitations
 - The GM must be the client applying damage.
-- The source item must be resolvable by its UUID from the damage message.
-- Per-session duplicate protection resets on reload.
+- The source attack item must remain available so the module can
+  identify attacks tagged with `[armor-corrosion]`.
+- Successfully processed corrosion events are saved on the damaged
+  actor, preventing duplicate corrosion even after Foundry restarts.
+- Reapplying the same damage message may still cause additional HP
+  damage. This module prevents duplicate armor corrosion only.
 - This release has not been end-to-end tested. Test in a disposable world before enabling in a campaign.
