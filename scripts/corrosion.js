@@ -16,7 +16,25 @@ Hooks.once('ready', () => {
     if (!source || !source.system?.description?.value?.includes('[armor-corrosion]')) return;
     if (activity?.id !== msg.system?.activity?.id || !item?.id) return;
     const key = `${msg.id}:${actor.uuid}`;
+
+    // Prevent duplicates during the current session.
     if (processed.has(key)) return;
+
+    // Check previously processed messages saved on the actor.
+    const history = actor.getFlag(
+      MODULE,
+      "processedDamageMessages"
+    ) ?? [];
+
+    if (history.includes(msg.id)) {
+      console.log(
+        `${MODULE}: Duplicate corrosion prevented`,
+        { target: actor.name, messageId: msg.id }
+      );
+      return;
+    }
+
+    // Prevent concurrent processing of this message.
     processed.add(key);
     const armorItems = actor.items.filter(i => i.type === 'equipment' && i.system.equipped &&
       ['light','medium','heavy'].includes(i.system.type?.value) &&
@@ -41,7 +59,10 @@ Hooks.once('ready', () => {
       title: 'Acid Armor Corrosion',
       content: `<p>Target: ${escape(actor.name)}</p><p>Armor: ${escape(armor.name)}</p><p>Current AC: ${armor.system.armor.value}</p><p>New AC: ${newAC}</p><p>${destroyed ? 'Armor will be destroyed.' : 'Armor will remain equipped.'}</p>`
     });
-    if (!confirmed) return;
+    if (!confirmed) {
+      processed.delete(key);
+      return;
+    }
     await armor.update({
       'name': destroyed && !armor.name.endsWith(' [DESTROYED]')
         ? armor.name + ' [DESTROYED]'
@@ -52,7 +73,16 @@ Hooks.once('ready', () => {
       'flags.world.corrosionPenalty': newPenalty,
       'flags.world.corrosionDestroyed': destroyed
     });
+// Save successful corrosion to the damaged actor.
+    const updatedHistory = [
+      ...new Set([...history, msg.id])
+    ];
 
+    await actor.setFlag(
+      MODULE,
+      "processedDamageMessages",
+      updatedHistory
+    );
     ui.notifications.info(destroyed ? `${armor.name} destroyed by acid!` : `${armor.name} corroded to AC ${newAC}`);
     console.log(`${MODULE}: Corrosion processed`, {target:actor.name, messageId:msg.id, armorAC:newAC});
   });
