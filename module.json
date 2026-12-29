@@ -1,0 +1,21 @@
+{
+  "id": "armor-corrosion-automation",
+  "title": "Armor Corrosion Automation",
+  "description": "Post-damage armor corrosion with confirmation for configured D&D 5e activities.",
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system"
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/corrosion.js"
+  ]
+}
