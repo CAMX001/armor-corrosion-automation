@@ -1,1 +1,0 @@
-Armor Corrosion Automation screenshots.
