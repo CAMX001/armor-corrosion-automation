@@ -2,11 +2,29 @@
 
 Foundry VTT v14, D&D 5e 6.1.2 (tested locally by the originating GM; this distributable variant has not yet been tested).
 
-## Install
-Extract the `armor-corrosion-automation` folder into Foundry User Data/Data/modules, restart Foundry, and enable in Manage Modules. Do not run the old world-specific corrosion hook/module simultaneously.
+## Independent Distribution
 
-## Configure an attack
-Add `[armor-corrosion]` to the **item description** of any attack that should corrode armor after damage is applied. For Black Pudding, add it to the Pseudopod item description. This is a deliberately opt-in trigger.
+Armor Corrosion Automation is independently distributed
+through GitHub.
+
+This module is not listed in Foundry VTT's official
+package directory.
+
+### Manual Installation
+
+1. Download `armor-corrosion-automation-v1.0.0.zip`
+   from the GitHub Releases page.
+2. Extract the ZIP into a folder named
+   `armor-corrosion-automation`.
+3. Place that folder inside your Foundry User Data
+   directory under `Data/modules/`.
+4. Restart Foundry VTT.
+5. Open your world and enable Armor Corrosion Automation
+   under Manage Modules.
+6. Add `[armor-corrosion]` to the description of any
+   attack item that should cause armor corrosion.
+
+No additional macros or modules are required.
 
 ### Enabling Armor Corrosion
 
